@@ -1,0 +1,1 @@
+Move store event bindings after village state initialization; guard proximity checks until ready. No save schema changes. Browser verification pending.
