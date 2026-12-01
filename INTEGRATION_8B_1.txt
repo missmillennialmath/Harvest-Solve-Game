@@ -1,0 +1,2 @@
+Build F.3H.2C.8B.1 — navigation staging patch
+Replace factorford.html and add questionable-acres.html and farmhouse.html at repository root. Existing assets and JS remain unchanged. Serve via HTTP (GitHub Pages or python -m http.server). My Farm moves to gate; Enter Questionable Acres or E opens farm; approach farmhouse and interact; return buttons close scene. Farm and house iframe instances remain alive until village reload. Temporary marker and mock rewards remain; no persistent renovation, shared inventory or save schema changes. Do not deploy until browser acceptance.
