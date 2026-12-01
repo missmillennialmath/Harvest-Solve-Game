@@ -1,0 +1,1 @@
+Replace the three HTML files at repository root. Retain js/game-session.js from 8C.1. Saved inventory is read-only; store practice remains separate. Save/export covers village data only. Farm and house progress remains temporary. Test nested dialogs, focus, identity, wallet, save and export before acceptance.
