@@ -1,0 +1,1 @@
+Replace factorford.html only. Keep farm and farmhouse from 8B.2. Added embedded front/back assets from original repository. Hard refresh after deployment. Browser acceptance pending.
