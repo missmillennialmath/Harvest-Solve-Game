@@ -1,0 +1,1 @@
+Replace all six files at their existing repository paths. Do not replace assets. Store and both inventory buttons use the same store iframe and authoritative saved record. Existing zero balance is preserved. Farm progression remains temporary. Browser acceptance pending.
