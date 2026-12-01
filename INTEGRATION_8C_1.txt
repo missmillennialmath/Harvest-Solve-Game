@@ -1,0 +1,3 @@
+8C.1 Shared session foundation
+Replace three HTML files and add js/game-session.js inside existing js folder. Do not delete other files.
+Farm status reports active player and loaded directions or actual errors. Save schema unchanged. No permanent farm progress or reward integration yet.
