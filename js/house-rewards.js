@@ -1,0 +1,10 @@
+export function applyHouseReward(state,action,payload={}){
+ const s=JSON.parse(JSON.stringify(state)), inv=s.inventory, p=s.progress;
+ const add=(name,department,extra={})=>{if(!inv.items.some(x=>x===name||x?.name===name|| (extra.catalogId!==undefined&&x?.catalogId===extra.catalogId)))inv.items.push({name,department,quantity:1,...extra});};
+ if(action==='inherit'){if(!p.inheritedTools){add('Basic Hoe','Tools',{kind:'store-item',catalogId:59});add('Basic Watering Can','Tools',{kind:'store-item',catalogId:60});p.inheritedTools=true;}return s;}
+ if(action==='claim'){if(!p.houseReward){if(!Number.isSafeInteger(inv.coins+35))throw Error('Wallet overflow');inv.coins+=35;add('Furniture voucher','Vouchers');add('The Egg of Uncertain Origin','Eggs');add('Chicken of Domestic Approval','Decorations');p.houseReward={claimed:true,egg:true,round:0};p.suspiciouslyHabitable=true;}return s;}
+ const h=p.houseReward;if(!h?.claimed)throw Error('Claim renovation rewards first.');
+ if(action==='eggProgress'){if(h.egg){h.round=payload.round;h.trees=payload.trees;h.breed=payload.breed;}return s;}
+ if(action==='hatch'){if(!h.egg)return s;const prime=n=>Number.isInteger(n)&&n>1&&Array.from({length:Math.floor(Math.sqrt(n))-1},(_,i)=>i+2).every(d=>n%d);const valid=t=>t&&Number.isInteger(t.n)&&(prime(t.n)?!t.children:Array.isArray(t.children)&&t.children.length===2&&t.children[0].n*t.children[1].n===t.n&&t.children.every(valid));if(h.round!==3||!Array.isArray(h.trees)||h.trees.length!==3||!h.trees.every(valid)||!h.breed)throw Error('Complete all three factor trees first.');const name=String(payload.name||'').trim().slice(0,40);if(!name)throw Error('Name thy chicken.');const i=inv.items.findIndex(x=>x?.name==='The Egg of Uncertain Origin');if(i<0)throw Error('Egg missing.');inv.items.splice(i,1);s.farm.animals.push({id:'move-in-chicken',species:'chicken',breed:h.breed,name,location:'livestock_pen',ageStage:'chick',source:'move_in_egg',affection:0});h.egg=false;h.chick=name;return s;}
+ throw Error('Unknown reward action');
+}
