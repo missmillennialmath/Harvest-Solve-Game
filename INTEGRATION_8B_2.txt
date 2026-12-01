@@ -1,0 +1,1 @@
+Replace factorford.html, questionable-acres.html, farmhouse.html from 8B.1. No new assets needed. Click gate to approach and enter; existing button/E retained. Farm directional customized sprites use existing renderer; farmhouse stationary side sprite near entrance. Walking bob, not frame animation. Existing save and reward limitations remain. Browser acceptance pending.
