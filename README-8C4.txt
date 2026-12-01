@@ -1,0 +1,1 @@
+Cumulative patch. Replace matching root and js files. Keep assets. Save explicitly. Partial plaster mixtures restart; completed repairs persist. Chick uses provisional pixel sprite. Browser acceptance required.
